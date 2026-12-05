@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We Make the Path by Walking</title>
+<style>
+  body { margin:0; background:#fff; color:#222; font-family:-apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size:17px; line-height:1.55; }
+  main { max-width:46em; margin:0 auto; padding:3em 1.5em 5em; }
+  h1 { font-size:1.9em; margin:0 0 0.8em; }
+  h2 { font-size:1.3em; margin:2em 0 0.6em; padding-bottom:0.2em; border-bottom:1px solid #ddd; }
+  table.meta { border-collapse:collapse; font-size:0.95em; margin-bottom:1.5em; }
+  table.meta th { text-align:left; padding:0.15em 1.5em 0.15em 0; font-weight:600; vertical-align:top; }
+  table.meta td { padding:0.15em 0; }
+  pre { background:#f6f6f4; border:1px solid #e3e3df; padding:1.1em 1.3em; font-family:Menlo, Consolas, "Courier New", monospace; font-size:0.92em; line-height:1.6; overflow-x:auto; white-space:pre-wrap; }
+  table.lineage { border-collapse:collapse; width:100%; font-size:0.92em; }
+  table.lineage th, table.lineage td { text-align:left; vertical-align:top; padding:0.45em 0.8em 0.45em 0; border-bottom:1px solid #e6e6e6; }
+  table.lineage th { font-weight:600; border-bottom:2px solid #bbb; }
+  table.lineage td:first-child { white-space:nowrap; font-family:Menlo, Consolas, monospace; color:#555; }
+  .note { color:#555; font-size:0.92em; }
+  code { font-family:Menlo, Consolas, monospace; font-size:0.92em; background:#f3f3f0; padding:0 0.25em; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>We Make the Path by Walking</h1>
+
+<table class="meta">
+  <tr><th>Title</th><td>We Make the Path by Walking: a Zen for building with agents</td></tr>
+  <tr><th>Status</th><td>Draft</td></tr>
+  <tr><th>Type</th><td>Informational</td></tr>
+  <tr><th>Created</th><td>04-Dec-2026</td></tr>
+  <tr><th>After</th><td>Antonio Machado, <em>Campos de Castilla</em> (1912): <em>“Caminante, no hay camino, se hace camino al andar.”</em> Traveler, there is no path; the path is made by walking.</td></tr>
+</table>
+
+<h2>Abstract</h2>
+<p>Treat a language model as an untrusted component. It is fluent, persuadable and stateless, and it sounds equally sure whether it is right or wrong. A system built on it doesn’t <em>grant</em> trust. Trust is <em>built</em>, through checks, identity and enforced rules, and <em>spent</em>, through autonomy, skipped checks and irreversible actions. The aphorisms below guide where to build trust and where to spend it, at every layer from prompt to runtime.</p>
+<p>No harness arrives finished. Each guard, check and boundary was laid down after a step that went wrong, and the path keeps being made as we walk it. PEP 20 lists nineteen aphorisms and leaves the twentieth unwritten. This one writes it.</p>
+
+<h2>The Zen</h2>
+<pre>Verified is better than plausible.
+Enforced is better than instructed.
+A rule the agent can read is a rule the agent can argue with.
+Trust is earned per claim, not granted per component.
+Every verification has a timestamp.
+Trust does not survive being passed along.
+Every action has a name; unnamed actions are untrusted actions.
+Reversible by default; irreversible by ceremony.
+Spend autonomy in proportion to blast radius.
+Budgets are set before the call, not discovered after.
+A checker that shares the context shares the mistakes.
+The model is least reliable about itself.
+Context is curated, not accumulated.
+Define meaning once, so no agent has to guess it.
+If you can’t list it, you can’t trust it.
+Every agent needs a kill switch, and someone who knows where it is.
+When generation gets cheap, spend the savings on verification.
+The model may propose policy; only a human ratifies it.
+Never spend trust you haven’t built.
+There is no path up front; we make the path by walking.</pre>
+
+<h2>Lineage</h2>
+<p>None of this is new. Each line restates an older result from security, reliability or human-factors research, applied to a component that talks back.</p>
+<table class="lineage">
+  <tr><th>Line</th><th>Older idea</th></tr>
+  <tr><td>1</td><td>Calibrated trust in automation (Lee &amp; See, 2004); automation bias and misuse (Parasuraman &amp; Riley, 1997)</td></tr>
+  <tr><td>2, 3</td><td>The reference monitor: tamper-proof, always invoked, verifiable (Anderson Report, 1972); complete mediation (Saltzer &amp; Schroeder, 1975); Goodhart’s law</td></tr>
+  <tr><td>4</td><td>Zero trust: no implicit trust from network location (Kindervag, 2010; NIST SP 800-207, 2020)</td></tr>
+  <tr><td>5</td><td>Time-of-check to time-of-use (TOCTOU) races</td></tr>
+  <tr><td>6</td><td>“Reflections on Trusting Trust” (Thompson, 1984); the confused deputy (Hardy, 1988); prompt injection (Willison, 2022)</td></tr>
+  <tr><td>7, 15</td><td>Accountability and audit; asset inventory as the first security control</td></tr>
+  <tr><td>8, 9</td><td>Least privilege and fail-safe defaults (Saltzer &amp; Schroeder, 1975)</td></tr>
+  <tr><td>11</td><td>Correlated failures in N-version programming (Knight &amp; Leveson, 1986)</td></tr>
+  <tr><td>12</td><td>“Telling More Than We Can Know”: unreliable self-report (Nisbett &amp; Wilson, 1977)</td></tr>
+  <tr><td>18</td><td>Separation of privilege and duties (Saltzer &amp; Schroeder, 1975)</td></tr>
+  <tr><td>20</td><td>Machado, “Caminante, no hay camino” (1912); PEP 20’s unwritten twentieth aphorism</td></tr>
+</table>
+
+<p class="note"><b>One contemporary datapoint.</b> At its December 2026 conference, a major cloud vendor organized its agent keynote around trust, cost and security, and put each of them outside the model: rules in a separate enforcement engine, an identity for each agent, budgets checked before the call. This is cited only as industry convergence, not as a source or an endorsement.</p>
+
+<h2>References</h2>
+<ul class="note">
+  <li>A. Machado. Proverbios y cantares XXIX, <em>Campos de Castilla</em>. 1912.</li>
+  <li>PEP 20, The Zen of Python. <a href="https://peps.python.org/pep-0020/">peps.python.org/pep-0020</a></li>
+  <li>J. Saltzer, M. Schroeder. The Protection of Information in Computer Systems. 1975.</li>
+  <li>J. P. Anderson. Computer Security Technology Planning Study. 1972.</li>
+  <li>K. Thompson. Reflections on Trusting Trust. CACM, 1984.</li>
+  <li>N. Hardy. The Confused Deputy. 1988.</li>
+  <li>J. Knight, N. Leveson. An Experimental Evaluation of the Assumption of Independence in Multiversion Programming. 1986.</li>
+  <li>R. Parasuraman, V. Riley. Humans and Automation: Use, Misuse, Disuse, Abuse. 1997.</li>
+  <li>J. Lee, K. See. Trust in Automation: Designing for Appropriate Reliance. 2004.</li>
+  <li>R. Nisbett, T. Wilson. Telling More Than We Can Know. 1977.</li>
+  <li>NIST SP 800-207, Zero Trust Architecture. 2020.</li>
+</ul>
+
+<h2>Copyright</h2>
+<p class="note">This document is placed in the public domain.</p>
+
+</main>
+</body>
+</html>
